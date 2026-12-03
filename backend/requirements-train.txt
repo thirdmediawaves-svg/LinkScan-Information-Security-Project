@@ -1,0 +1,5 @@
+# Extra packages needed only to retrain the model and redraw the charts (train_model.py).
+-r requirements.txt
+pandas>=2.0
+matplotlib>=3.7
+# xgboost>=2.0      # optional: train_model.py uses it automatically when installed

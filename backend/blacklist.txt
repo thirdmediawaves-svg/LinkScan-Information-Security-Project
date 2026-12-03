@@ -1,0 +1,7 @@
+# LinkScan local blacklist – one host per line.
+# The first block is DEMO data for presentations. Run `python update_blacklist.py` (needs internet)
+# to append real hosts from the OpenPhish and URLhaus public feeds.
+evil-phish.test
+malware-download.test
+secure-paypa1.com
+free-gift-claim.top
