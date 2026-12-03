@@ -1,0 +1,18 @@
+# Render Blueprint for LinkScan.
+# On render.com choose  New  ->  Blueprint  and pick this GitHub repository.
+# Render reads this file, creates the web service and asks only for DATABASE_URL (the Neon connection string).
+services:
+  - type: web
+    name: linkscan
+    runtime: python
+    plan: free
+    region: ohio
+    buildCommand: pip install -r backend/requirements.txt && python backend/check_model.py
+    startCommand: cd backend && gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_URL
+        sync: false
