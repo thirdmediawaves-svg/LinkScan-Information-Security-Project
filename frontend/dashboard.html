@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | LinkScan</title>
+<meta name="description" content="LinkScan – AI-based malicious URL detection system (frontend demo)">
+<meta name="theme-color" content="#0b0612">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body data-page="dashboard" data-layout="app" data-title="Dashboard">
+<div id="app-sidebar"></div><div class="app-overlay" id="appOverlay"></div>
+<div class="app-main"><div id="app-top"></div>
+<main class="app-content">
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div><h2 class="h4 mb-1">Security overview</h2><p class="text-muted small mb-0">Live analytics from the scans saved in this browser.</p></div>
+<div class="d-flex gap-2"><button id="seedBtn" class="btn btn-ghost btn-sm"><i class="bi bi-database-add"></i> Load demo data</button><button id="resetBtn" class="btn btn-danger-soft btn-sm"><i class="bi bi-trash"></i> Clear data</button></div></div>
+<div id="dashEmpty" class="notice mb-4 d-none"><i class="bi bi-lightbulb"></i><div><b>No scans yet.</b> Run a scan on the <a href="scanner.html">URL Scanner</a> or press <b>Load demo data</b> to preview the charts.</div></div>
+<div class="row g-3 mb-4">
+<div class="col-6 col-xl"><div class="cx stat"><div class="ibox"><i class="bi bi-link-45deg"></i></div><div><div class="val" id="sTotal">0</div><div class="lbl">Total URLs scanned</div></div></div></div>
+<div class="col-6 col-xl"><div class="cx stat"><div class="ibox g"><i class="bi bi-shield-check"></i></div><div><div class="val" id="sSafe">0</div><div class="lbl">Safe URLs</div><div class="sub" id="pSafe"></div></div></div></div>
+<div class="col-6 col-xl"><div class="cx stat"><div class="ibox a"><i class="bi bi-exclamation-triangle"></i></div><div><div class="val" id="sSusp">0</div><div class="lbl">Suspicious URLs</div><div class="sub" id="pSusp"></div></div></div></div>
+<div class="col-6 col-xl"><div class="cx stat"><div class="ibox r"><i class="bi bi-shield-x"></i></div><div><div class="val" id="sMal">0</div><div class="lbl">Malicious URLs</div><div class="sub" id="pMal"></div></div></div></div>
+<div class="col-12 col-xl"><div class="cx stat"><div class="ibox p"><i class="bi bi-speedometer2"></i></div><div><div class="val" id="sAvg">0</div><div class="lbl">Average risk score</div></div></div></div></div>
+<div id="serverCard" class="cx mb-4 d-none"><div class="cx-title"><h5>All visitors, from the server database</h5><span class="pill v-safe"><i class="bi bi-cloud-check"></i>API connected</span></div><div class="row text-center g-3" id="serverStats"></div></div>
+<div class="row g-4 mb-4">
+<div class="col-lg-8"><div class="cx h-100"><div class="cx-title"><h5>Scan activity, last 7 days</h5><span class="pill v-info">By verdict</span></div><div class="chart-box"><canvas id="chActivity"></canvas></div></div></div>
+<div class="col-lg-4"><div class="cx h-100"><div class="cx-title"><h5>Threat distribution</h5></div><div class="chart-box"><canvas id="chDonut"></canvas><div class="donut-center"><b id="dCenter">0</b><span>scans</span></div></div></div></div></div>
+<div class="row g-4 mb-4">
+<div class="col-lg-4"><div class="cx h-100"><div class="cx-title"><h5>Risk score distribution</h5></div><div class="chart-box"><canvas id="chRisk"></canvas></div></div></div>
+<div class="col-md-6 col-lg-4"><div class="cx h-100"><div class="cx-title"><h5>Risk statistics</h5></div><div id="riskStats"></div></div></div>
+<div class="col-md-6 col-lg-4"><div class="cx h-100"><div class="cx-title"><h5>Top warning signs</h5></div><div id="topSigns"></div></div></div></div>
+<div class="cx mb-2"><div class="cx-title"><h5>Recent scan activity</h5><a href="history.html" class="small">View all history</a></div><div id="recent"></div></div>
+
+<h2 class="guide-title reveal">Model performance and how to read this page</h2><p class="text-muted reveal">The four charts below were produced by the training script. They are followed by a short guide to the dashboard.</p><section class="gsec"><div class="row g-4"><div class="col-lg-6"><figure class="fig reveal"><div class="float "><img src="assets/img/model_comparison.png" alt="Bar chart comparing accuracy, precision, recall and F1 of three classifiers" loading="lazy" width="640" height="420"></div><figcaption>Three classifiers compared on the held-out test set</figcaption></figure></div><div class="col-lg-6"><figure class="fig reveal"><div class="float d1"><img src="assets/img/roc_curves.png" alt="ROC curves of the three classifiers" loading="lazy" width="640" height="420"></div><figcaption>ROC curves: the closer to the top-left corner, the better</figcaption></figure></div><div class="col-lg-6"><figure class="fig reveal"><div class="float d2"><img src="assets/img/confusion_matrix.png" alt="Confusion matrix of the selected Random Forest model" loading="lazy" width="640" height="420"></div><figcaption>Confusion matrix of the selected model (Random Forest)</figcaption></figure></div><div class="col-lg-6"><figure class="fig reveal"><div class="float "><img src="assets/img/feature_importance.png" alt="Horizontal bar chart of the twelve most important URL features" loading="lazy" width="640" height="420"></div><figcaption>The twelve features the model relies on most</figcaption></figure></div></div><div class="mt-4"><div class="notice reveal"><i class="bi bi-info-circle-fill"></i><div><b>Honest note about accuracy.</b> The model that ships with this project was trained on generated (synthetic) links that follow the attack patterns in our report, because the real 651,000-link Kaggle dataset has to be downloaded separately. Its test figures show that the pipeline works; they are not real-world accuracy. Retraining on the real dataset is one command and is described in the README.</div></div></div></section><section class="gsec"><div class="row g-5 align-items-center"><div class="col-lg-6 reveal"><span class="kicker">Reading the dashboard</span><h2 class="h-sec">Five numbers and three charts</h2><p class="text-muted">The cards at the top count the scans saved in this browser and split them by verdict. The activity chart shows the last seven days, the ring shows the share of each verdict, and the bar chart groups scans by score.</p><ul class="check mt-3"><li><i class="bi bi-check-circle-fill"></i><span><b>Threat rate</b> is the share of scans that were not Safe</span></li><li><i class="bi bi-check-circle-fill"></i><span><b>Top warning signs</b> shows which tricks appear most often</span></li><li><i class="bi bi-check-circle-fill"></i><span><b>Load demo data</b> fills the charts with 24 sample scans for a presentation</span></li></ul></div><div class="col-lg-6"><figure class="fig reveal"><div class="float"><img src="assets/img/dash-read.svg" alt="Miniature dashboard with four counters, a bar chart and a ring chart" loading="lazy" width="640" height="420"></div><span class="fl fl-chip " style="top:-12px;left:8%"><i class="bi bi-bar-chart"></i>Live charts</span></figure></div></div></section><section class="gsec"><div class="row g-5 align-items-center"><div class="col-lg-6 reveal order-lg-2"><span class="kicker">Two sources of numbers</span><h2 class="h-sec">Your browser and the shared database</h2><p class="text-muted">Your personal history is kept in your own browser. In addition, the server keeps a count of every scan made by all visitors in a PostgreSQL database hosted on Neon. That is the card titled "All visitors".</p><p class="text-muted">A free web server is restarted whenever it has been idle, and anything saved on its disk is lost. Because the counts are stored in Neon and not on the server, they survive every restart.</p></div><div class="col-lg-6 order-lg-1"><figure class="fig reveal"><div class="float d1"><img src="assets/img/dash-neon.svg" alt="Render web service writing scan counts to Neon PostgreSQL" loading="lazy" width="640" height="420"></div><span class="fl fl-chip g" style="bottom:8%;left:-8px"><i class="bi bi-database-check"></i>Survives restarts</span></figure></div></div></section><section class="gsec"><div class="row g-5 align-items-center"><div class="col-lg-6 reveal"><span class="kicker">Why watch the trend</span><h2 class="h-sec">A sudden rise is a warning in itself</h2><p class="text-muted">If the share of malicious links jumps on one day, it usually means a campaign is running: many people are receiving the same message. A team that sees the spike can warn others before more people click.</p></div><div class="col-lg-6"><figure class="fig reveal"><div class="float d2"><img src="assets/img/dash-trend.svg" alt="Line chart with a sharp spike in malicious links" loading="lazy" width="640" height="420"></div></figure></div></div></section>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
