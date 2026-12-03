@@ -6,7 +6,7 @@ services:
     name: linkscan
     runtime: python
     plan: free
-    region: ohio
+    region: singapore
     buildCommand: pip install -r backend/requirements.txt && python backend/check_model.py
     startCommand: cd backend && gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60
     healthCheckPath: /api/health

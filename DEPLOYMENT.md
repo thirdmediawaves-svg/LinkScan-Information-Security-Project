@@ -20,8 +20,8 @@ Everything here is done in a web browser. Nothing is installed on your computer.
 
 ## Step 2: create the database on Neon
 
-1. Sign in at neon.tech (signing in with GitHub is easiest) and click **New Project**. Name it `linkscan` and note its region. This
-   deployment uses **AWS US East 2 (Ohio)**, and `render.yaml` puts the Render service in Ohio too, so the two are close together.
+1. Sign in at neon.tech (signing in with GitHub is easiest) and click **New Project**. Name it `LinkScan` and choose the region
+   **AWS Asia Pacific 1 (Singapore)**. `render.yaml` puts the Render service in Singapore too, so the two are close together.
    If you choose another Neon region, change `region:` in `render.yaml` to the nearest Render region.
 2. When the project opens click **Connect**. Copy the connection string. It starts with `postgresql://` and ends with `sslmode=require`.
 3. Treat this string like a password: it contains the database password. Never commit it to GitHub.
